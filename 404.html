@@ -9,8 +9,10 @@
       const basePath = requestedPath.startsWith("/heaven-silk/")
         ? "/heaven-silk/"
         : "/";
+      const query = new URLSearchParams(window.location.search);
+      query.set("p", requestedPath);
       window.location.replace(
-        `${basePath}?p=${encodeURIComponent(requestedPath)}${window.location.hash}`,
+        `${basePath}?${query.toString()}${window.location.hash}`,
       );
     </script>
   </head>
