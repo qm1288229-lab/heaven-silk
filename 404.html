@@ -6,8 +6,11 @@
     <title>Heaven Silk</title>
     <script>
       const requestedPath = window.location.pathname;
+      const basePath = requestedPath.startsWith("/heaven-silk/")
+        ? "/heaven-silk/"
+        : "/";
       window.location.replace(
-        `/?p=${encodeURIComponent(requestedPath)}${window.location.hash}`,
+        `${basePath}?p=${encodeURIComponent(requestedPath)}${window.location.hash}`,
       );
     </script>
   </head>
