@@ -61,7 +61,11 @@ export default function InstagramReelsSection() {
           <div
             aria-label="Heaven Silk Instagram Reels"
             className={`hide-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth py-2 ${
-              instagramReels.length === 1 ? "justify-center px-2" : "px-12"
+              instagramReels.length === 1
+                ? "justify-center px-2"
+                : instagramReels.length === 2
+                  ? "px-12 lg:justify-center"
+                  : "px-12"
             }`}
             ref={reelsRef}
             role="region"
