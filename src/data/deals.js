@@ -1,0 +1,41 @@
+import { imagePath, sitePath } from "../utils/sitePaths.js";
+
+export const deals = [
+  {
+    id: "kit",
+    name: "Deal 1",
+    productName: "1 Skin Polish Kit",
+    amount: 1500,
+    price: "Rs. 1,500",
+    description: "Complete activator + powder set",
+    image: imagePath("skin-polish-set.jpg"),
+    activatorImage: imagePath("skin-polish-activator.jpg"),
+    powderImage: imagePath("skin-polish-powder.jpg"),
+    orderHref: sitePath("order?deal=1"),
+    orderId: 1,
+  },
+  {
+    id: "developer",
+    name: "Deal 2",
+    productName: "Facial Blond Activator",
+    amount: 600,
+    price: "Rs. 600",
+    description: "Developer bottle · 200 ml",
+    image: imagePath("skin-polish-activator.jpg"),
+    imageAlt: "Heaven Silk Facial Blond Activator developer bottle",
+    orderHref: sitePath("order?deal=2"),
+    orderId: 2,
+  },
+  {
+    id: "powder",
+    name: "Deal 3",
+    productName: "Dust-Free Bleach Powder",
+    amount: 800,
+    price: "Rs. 800",
+    description: "Dust-free powder bottle · 100 ml",
+    image: imagePath("skin-polish-powder.jpg"),
+    imageAlt: "Heaven Silk Dust-Free Bleach Powder bottle",
+    orderHref: sitePath("order?deal=3"),
+    orderId: 3,
+  },
+];

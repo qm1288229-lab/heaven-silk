@@ -1,29 +1,20 @@
 import BrandLogo from "../ui/BrandLogo.jsx";
+import { deals } from "../../data/deals.js";
+import { sitePath } from "../../utils/sitePaths.js";
 
 const pages = [
-  { label: "Home", href: "#home" },
-  { label: "Product", href: "/products" },
-  { label: "About Us", href: "/about" },
-  { label: "Reviews", href: "/reviews" },
+  { label: "Home", href: `${sitePath()}#home` },
+  { label: "Product", href: sitePath("products") },
+  { label: "About Us", href: sitePath("about") },
+  { label: "Reviews", href: sitePath("reviews") },
 ];
 
-const deals = [
-  "Deal 1 · 1 Skin Polish · Rs. 1,500",
-  "Deal 2 · 2 Skin Polishes · Rs. 2,500",
-  "Deal 3 · 3 Skin Polishes · Rs. 3,200",
-];
-
-export default function SiteFooter({ homePath = "" }) {
-  const homePages = pages.map((page) => ({
-    ...page,
-    href: page.href.startsWith("/") ? page.href : `${homePath}${page.href}`,
-  }));
-
+export default function SiteFooter() {
   return (
     <footer className="border-t border-orange-200 bg-white text-stone-900">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:px-10 lg:grid-cols-2 lg:px-14 xl:grid-cols-[1.25fr_1fr_1.2fr_0.8fr]">
         <div>
-          <a aria-label="Heaven Silk home" href={`${homePath}#home`}>
+          <a aria-label="Heaven Silk home" href={`${sitePath()}#home`}>
             <BrandLogo />
           </a>
           <p className="mt-5 max-w-xs text-sm leading-6 text-stone-600">
@@ -52,9 +43,12 @@ export default function SiteFooter({ homePath = "" }) {
           <h2 className="text-base font-bold text-logo-orange">Deals</h2>
           <ul className="mt-4 space-y-3 text-sm text-stone-600">
             {deals.map((deal) => (
-              <li key={deal}>
-                <a className="transition-colors hover:text-logo-orange" href="/products#product">
-                  {deal}
+              <li key={deal.id}>
+                <a
+                  className="inline-block transition-all duration-200 hover:translate-x-0.5 hover:text-logo-orange"
+                  href={deal.orderHref}
+                >
+                  {deal.name} · {deal.productName} · {deal.price}
                 </a>
               </li>
             ))}
@@ -64,10 +58,10 @@ export default function SiteFooter({ homePath = "" }) {
         <nav aria-label="Footer navigation">
           <h2 className="text-base font-bold text-logo-orange">Pages</h2>
           <ul className="mt-4 space-y-3 text-sm text-stone-600">
-            {homePages.map((page) => (
+            {pages.map((page) => (
               <li key={page.label}>
                 <a
-                  className="transition-colors hover:text-logo-orange"
+                  className="inline-block transition-all duration-200 hover:translate-x-0.5 hover:text-logo-orange"
                   href={page.href}
                 >
                   {page.label}

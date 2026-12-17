@@ -1,23 +1,25 @@
 import { useEffect, useRef, useState } from "react";
+import { imagePath } from "../../utils/sitePaths.js";
+import InstagramReelsSection from "../sections/InstagramReelsSection.jsx";
 
 const reviews = [
   {
     quote:
       "The packaging is so elegant, and the products inside are just as impressive. The gentle exfoliant and nourishing formula leave my skin feeling smooth and radiant.",
-    image: "/images/customer-review-unboxing.jpg",
+    image: imagePath("customer-review-unboxing.jpg"),
     imageAlt: "Customer-shared photo of the Heaven Silk Skin Polish set",
     customer: "Heaven Silk customer",
   },
   {
     quote:
       "The packaging is simple, stylish, and feels absolutely luxurious. The result is immediate: skin becomes brighter, softer, and silky smooth.",
-    image: "/images/customer-review-skin-polish.jpg",
+    image: imagePath("customer-review-skin-polish.jpg"),
     imageAlt: "Image shared with a Heaven Silk Skin Polish review post",
     customer: "Heaven Silk customer",
   },
   {
     quote: "This Skin Polish is very good, and the texture is smooth.",
-    image: "/images/skin-polish-set.jpg",
+    image: imagePath("skin-polish-set.jpg"),
     imageAlt: "Heaven Silk Skin Polish product set",
     customer: "Heaven Silk customer",
   },
@@ -85,22 +87,23 @@ export default function ReviewsPage() {
   }
 
   return (
-    <section
-      aria-labelledby="reviews-heading"
-      className="bg-orange-50 px-6 py-14 sm:px-10 sm:py-20 lg:px-14"
-    >
-      <div
-        className="mx-auto max-w-7xl"
-        onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            setIsFocused(false);
-          }
-        }}
-        onFocusCapture={() => setIsFocused(true)}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+    <>
+      <section
+        aria-labelledby="reviews-heading"
+        className="bg-orange-50 px-6 py-14 sm:px-10 sm:py-20 lg:px-14"
       >
-        <div className="mx-auto max-w-3xl text-center">
+        <div
+          className="mx-auto max-w-7xl"
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setIsFocused(false);
+            }
+          }}
+          onFocusCapture={() => setIsFocused(true)}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+        <div className="animate-rise-in mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-logo-orange">
             From our customers
           </p>
@@ -139,7 +142,7 @@ export default function ReviewsPage() {
           {reviews.map((review, index) => (
             <article
               aria-roledescription="slide"
-              className="group animate-rise-in min-w-full snap-start overflow-hidden rounded-3xl border border-orange-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:min-w-[calc(50%_-_12px)] sm:grid sm:grid-cols-[0.8fr_1.2fr]"
+              className="group animate-rise-in min-w-full snap-start overflow-hidden rounded-3xl border border-orange-200 bg-white shadow-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-logo-orange hover:shadow-xl md:min-w-[calc(50%_-_12px)] sm:grid sm:grid-cols-[0.8fr_1.2fr]"
               key={review.quote}
               style={{ animationDelay: `${index * 90}ms` }}
             >
@@ -206,7 +209,10 @@ export default function ReviewsPage() {
             <span aria-hidden="true">→</span>
           </button>
         </div>
-      </div>
-    </section>
+
+        </div>
+      </section>
+      <InstagramReelsSection />
+    </>
   );
 }
